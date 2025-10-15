@@ -1,0 +1,15 @@
+*.log
+*.pyc
+.vscode
+.venv
+.virtualenv
+.python-version
+__pycache__
+beetroot_backend.egg-info
+.mypy_cache
+build
+.env
+.pytest_cache
+.coverage
+.aliases.sh
+screenshots

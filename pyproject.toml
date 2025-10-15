@@ -1,0 +1,67 @@
+[project]
+name = "auto-ai-agent"
+version = "0.0.1"
+description = "An AI agent that autonomously generates and executes Python code to solve user-defined tasks."
+authors = [
+    { name="Gabriel Munumel", email="gabrielmunumel@gmail.com" }
+]
+requires-python = ">=3.12"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.116.2",
+    "langchain>=0.3.27",
+    "langchain-community>=0.3.29",
+    "langchain-openai>=0.3.33",
+    "langchain-postgres>=0.0.15",
+    "langgraph>=0.6.7",
+    "psycopg2-binary>=2.9.10",
+    "pydantic>=2.11.9",
+    "pydantic-settings>=2.10.1",
+    "uvicorn[standard]>=0.35.0",
+    "pillow>=11.0.0",
+    "pytesseract>=0.3.13",
+]
+
+
+[tool.coverage.run]
+branch = true
+data_file = ".coverage/coverage-data"
+source = [
+  "src",
+]
+
+[tool.coverage.xml]
+output = ".coverage/coverage.xml"
+
+[tool.coverage.html]
+directory = ".coverage/coverage-html"
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "if self\\.debug",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if 0:",
+  "if __name__ == .__main__.:",
+  "@(abc\\.)?abstractmethod",
+  "if not is_testing:",
+  "pass",
+]
+
+[tool.pytest.ini_options]
+pythonpath = [
+  ".",
+  "src",
+]
+testpaths = [
+  "tests",
+]
+markers = [
+    "asyncio: mark a test as a asyncio",
+    "other",
+]
+
+[tool.pylint]
+disable = "E0401, W0621, W0107, W0406, W0603"

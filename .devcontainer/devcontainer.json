@@ -1,0 +1,35 @@
+{
+  "name": "auto-ai-agent-dev",
+  "dockerComposeFile": ["../docker-compose.yml"],
+  "service": "app", // you’ll need to define an "app" service in docker-compose.yaml
+  "workspaceFolder": "/app",
+  "forwardPorts": [8001, 54321],
+  "features": {
+    "ghcr.io/devcontainers/features/git:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/devcontainers/features/sshd:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "python.defaultInterpreterPath": "/usr/local/bin/python3"
+      },
+      "extensions": [
+        "ms-python.python",
+        "ms-python.vscode-pylance",
+        "ms-python.mypy-type-checker",
+        "charliermarsh.ruff",
+        "esbenp.prettier-vscode",
+        "streetsidesoftware.code-spell-checker",
+        "openai.chatgpt",
+        "vscodevim.vim"
+      ]
+    }
+  },
+  "onCreateCommand": "[ -f /app/.aliases.sh ] && cat /app/.aliases.sh >> ~/.bashrc",
+  "mounts": [
+    "source=/var/run/docker.sock,target=/var/run/docker.sock,type=bind",
+    "source=${localWorkspaceFolder}/,target=/app/,type=bind,consistency=cached",
+    "source=${localEnv:HOME}/.codex,target=/root/.codex,type=bind,consistency=cached"
+  ]
+}
